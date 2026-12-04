@@ -13,6 +13,7 @@ import { useFeatureToggleIntl } from '../hooks/useFeatureToggleIntl';
 import { kalkuler } from '../lib/logic/Kalkuler';
 import { GrunnbeloepHistorikk, grunnbeloep } from '../lib/utils/types';
 import { State } from './_app';
+import styles from './resultat.module.css';
 
 export const getServerSideProps = async () => {
   const res = await fetch('https://g.nav.no/api/v1/grunnbeloep');
@@ -76,9 +77,7 @@ const Resultat: NextPage = ({ G, Historikk }: { G: grunnbeloep; Historikk: Grunn
         <VStack gap="4">
           <HGrid columns={{ xs: 1, md: 2 }} gap="4">
             <Box background="surface-success-subtle" padding="4" borderRadius="small" margin="0">
-              <Heading size="large">
-                {(dagsats * 10).toLocaleString('nb-NO')}&nbsp;kr
-              </Heading>
+              <BodyShort className={styles.sum}>{(dagsats * 10).toLocaleString('nb-NO')}&nbsp;kr</BodyShort>
               <BodyShort>
                 {formatMessage('result.per14', {
                   wbr: () => <>&nbsp;</>,
@@ -87,10 +86,10 @@ const Resultat: NextPage = ({ G, Historikk }: { G: grunnbeloep; Historikk: Grunn
               </BodyShort>
             </Box>
             <Box background="surface-success-subtle" padding="4" borderRadius="small" margin="0">
-              <Heading size="large">
+              <BodyShort className={styles.sum}>
                 {Math.ceil(result == null ? 0 : resultat).toLocaleString('nb-NO')}
                 &nbsp;kr
-              </Heading>
+              </BodyShort>
               <BodyShort>
                 {formatMessage('result.perAar', {
                   shy: () => <>&shy;</>,
@@ -134,7 +133,7 @@ const Resultat: NextPage = ({ G, Historikk }: { G: grunnbeloep; Historikk: Grunn
               <Alert variant="info">
                 <BodyShort>{formatMessage('result.disclamerUtenAAP')}</BodyShort>
               </Alert>
-              <Button as="a" href="https://www.nav.no/aap/soknad" variant="primary">
+              <Button as="a" role="link" href="https://www.nav.no/aap/soknad" variant="primary">
                 {formatMessage('result.buttonUtenAAP')}
               </Button>
             </VStack>

@@ -1,0 +1,6 @@
+.sum {
+  font-size: var(--ax-font-size-heading-xlarge);
+  font-weight: var(--ax-font-weight-bold);
+
+  margin-block: var(--ax-space-8);
+}
