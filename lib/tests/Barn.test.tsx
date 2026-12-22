@@ -28,7 +28,7 @@ describe('Barnetilegg', () => {
     const barn = barnetillegg(1);
     expect(barn).toBe(FORVENTET_BARNETILLEGG_PR_BARN);
   });
-  it('med mangen barn', () => {
+  it('med mange barn', () => {
     const barn = barnetillegg(8);
     expect(barn).toBe(FORVENTET_BARNETILLEGG_PR_BARN * 8);
   });
